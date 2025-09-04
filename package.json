@@ -1,0 +1,25 @@
+{
+  "name": "biccas",
+  "version": "1.0.0",
+  "description": "Professional landing page for Biccas - A modern, responsive website built with HTML5, SCSS, and Vanilla JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed",
+    "dev": "sass assets/scss/main.scss assets/css/main.css --watch --style=expanded",
+    "serve": "python3 -m http.server 8000",
+    "start": "npm run build && npm run serve"
+  },
+  "keywords": [
+    "landing-page",
+    "responsive",
+    "scss",
+    "vanilla-javascript",
+    "html5",
+    "modern-ui"
+  ],
+  "author": "Senior JavaScript Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.92.0"
+  }
+}

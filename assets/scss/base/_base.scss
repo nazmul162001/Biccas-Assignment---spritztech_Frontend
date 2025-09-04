@@ -1,0 +1,66 @@
+// ==========================================================================
+// Base - Global Base Styles
+// ==========================================================================
+
+// Root Variables
+:root {
+  --primary-color: #{$primary-color};
+  --primary-light: #{$primary-light};
+  --primary-dark: #{$primary-dark};
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --text-muted: #{$text-muted};
+  --background-primary: #{$background-primary};
+  --background-secondary: #{$background-secondary};
+}
+
+// Selection
+::selection {
+  background-color: rgba($primary-color, 0.2);
+  color: $text-primary;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $background-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary-color;
+  border-radius: $border-radius-sm;
+
+  &:hover {
+    background: $primary-dark;
+  }
+}
+
+// Focus Styles
+:focus {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Skip Link
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: $primary-color;
+  color: $text-white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: $border-radius-sm;
+  z-index: $z-tooltip;
+
+  &:focus {
+    top: 6px;
+  }
+}

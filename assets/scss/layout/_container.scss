@@ -1,0 +1,21 @@
+// ==========================================================================
+// Container - Layout Container
+// ==========================================================================
+
+.container {
+  @include container;
+}
+
+// Container Variants
+.container--fluid {
+  max-width: none;
+  padding: 0 $spacing-md;
+}
+
+.container--narrow {
+  max-width: $container-lg;
+}
+
+.container--wide {
+  max-width: $container-2xl;
+}

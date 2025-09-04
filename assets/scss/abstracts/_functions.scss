@@ -1,0 +1,31 @@
+// ==========================================================================
+// Functions - Utility Functions
+// ==========================================================================
+
+// Convert px to rem
+@function rem($pixels, $base: 16) {
+  @return #{$pixels / $base}rem;
+}
+
+// Convert px to em
+@function em($pixels, $base: 16) {
+  @return #{$pixels / $base}em;
+}
+
+// Get color with opacity
+@function rgba-color($color, $opacity: 1) {
+  @return rgba($color, $opacity);
+}
+
+// Calculate responsive font size
+@function responsive-font(
+  $min-size,
+  $max-size,
+  $min-width: 320,
+  $max-width: 1200
+) {
+  @return calc(
+    #{$min-size}px + (#{$max-size} - #{$min-size}) *
+      ((100vw - #{$min-width}px) / (#{$max-width} - #{$min-width}))
+  );
+}

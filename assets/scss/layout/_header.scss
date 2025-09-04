@@ -1,0 +1,142 @@
+// ==========================================================================
+// Header - Main Navigation Header
+// ==========================================================================
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-fixed;
+  background: rgba($background-primary, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba($primary-color, 0.1);
+  @include transition(all);
+
+  &__content {
+    @include flex-between;
+    height: 80px;
+    position: relative;
+  }
+
+  &__logo {
+    flex-shrink: 0;
+  }
+
+  &__nav {
+    display: none;
+
+    @include respond-to(lg) {
+      display: block;
+    }
+  }
+
+  &__actions {
+    display: none;
+    gap: $spacing-md;
+
+    @include respond-to(lg) {
+      display: flex;
+    }
+  }
+
+  &__toggle {
+    @include button-reset;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    position: relative;
+
+    @include respond-to(lg) {
+      display: none;
+    }
+
+    .hamburger {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: $text-primary;
+      position: relative;
+      @include transition(all);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 2px;
+        background: $text-primary;
+        @include transition(all);
+      }
+
+      &::before {
+        top: -6px;
+      }
+
+      &::after {
+        top: 6px;
+      }
+    }
+
+    &[aria-expanded="true"] {
+      .hamburger {
+        background: transparent;
+
+        &::before {
+          transform: rotate(45deg);
+          top: 0;
+        }
+
+        &::after {
+          transform: rotate(-45deg);
+          top: 0;
+        }
+      }
+    }
+  }
+}
+
+// Mobile Menu
+.mobile-menu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: $background-primary;
+  border-bottom: 1px solid rgba($primary-color, 0.1);
+  transform: translateY(-100%);
+  @include transition(transform);
+
+  &--open {
+    transform: translateY(0);
+  }
+
+  &__content {
+    padding: $spacing-lg 0;
+  }
+
+  &__nav {
+    .nav__list {
+      flex-direction: column;
+      gap: $spacing-md;
+    }
+
+    .nav__link {
+      padding: $spacing-sm 0;
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__actions {
+    margin-top: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    .btn {
+      justify-content: center;
+    }
+  }
+}

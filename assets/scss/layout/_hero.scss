@@ -1,0 +1,170 @@
+// ==========================================================================
+// Hero - Main Hero Section
+// ==========================================================================
+
+.hero {
+  padding: 120px 0 $spacing-4xl;
+  background: $background-gradient;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-3xl;
+    align-items: center;
+
+    @include respond-to(lg) {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-4xl;
+    }
+  }
+
+  &__text {
+    text-align: center;
+
+    @include respond-to(lg) {
+      text-align: left;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $text-primary;
+    margin-bottom: $spacing-lg;
+
+    @include respond-to(md) {
+      font-size: $font-size-5xl;
+    }
+
+    @include respond-to(lg) {
+      font-size: rem(64);
+    }
+  }
+
+  &__description {
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $text-secondary;
+    margin-bottom: $spacing-2xl;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include respond-to(lg) {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: center;
+
+    @include respond-to(sm) {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    @include respond-to(lg) {
+      justify-content: flex-start;
+    }
+  }
+
+  &__image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dashboard {
+    width: 100%;
+    max-width: 500px;
+    background: $background-primary;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-xl;
+    overflow: hidden;
+    @include hover-lift;
+  }
+}
+
+// Dashboard Mockup
+.dashboard {
+  &__header {
+    background: $background-secondary;
+    padding: $spacing-md;
+    border-bottom: 1px solid rgba($primary-color, 0.1);
+  }
+
+  &__dots {
+    display: flex;
+    gap: $spacing-sm;
+
+    span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: $text-muted;
+
+      &:first-child {
+        background: #ff5f57;
+      }
+
+      &:nth-child(2) {
+        background: #ffbd2e;
+      }
+
+      &:last-child {
+        background: #28ca42;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    min-height: 300px;
+  }
+
+  &__sidebar {
+    width: 80px;
+    background: $background-secondary;
+    border-right: 1px solid rgba($primary-color, 0.1);
+  }
+
+  &__main {
+    flex: 1;
+    padding: $spacing-lg;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+  }
+
+  &__card {
+    background: $background-secondary;
+    border-radius: $border-radius-md;
+    height: 80px;
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background: rgba($primary-color, 0.1);
+      border-radius: $border-radius-sm;
+    }
+
+    &:nth-child(3) {
+      grid-column: 1 / -1;
+      height: 120px;
+    }
+  }
+}

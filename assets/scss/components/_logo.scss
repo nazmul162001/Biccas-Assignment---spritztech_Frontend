@@ -1,0 +1,40 @@
+// ==========================================================================
+// Logo - Brand Logo Component
+// ==========================================================================
+
+.logo {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $primary-color;
+  text-decoration: none;
+  @include transition(color);
+
+  &:hover {
+    color: $primary-dark;
+  }
+
+  &:focus {
+    @include focus-ring;
+  }
+
+  // Logo Variants
+  &--white {
+    color: $text-white;
+
+    &:hover {
+      color: rgba($text-white, 0.8);
+    }
+  }
+
+  &--large {
+    font-size: $font-size-3xl;
+
+    @include respond-to(md) {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  &--small {
+    font-size: $font-size-lg;
+  }
+}
