@@ -119,6 +119,27 @@
     }
   }
 
+  &--demo {
+    background: transparent;
+    color: $text-primary;
+    border: 2px solid transparent;
+    padding: $spacing-sm $spacing-md;
+
+    &:hover {
+      color: $primary-color;
+      background: rgba($primary-color, 0.08);
+      border-color: rgba($primary-color, 0.1);
+    }
+
+    &:active {
+      background: rgba($primary-color, 0.12);
+    }
+
+    &:focus {
+      @include focus-ring;
+    }
+  }
+
   // Button States
   &:disabled {
     opacity: 0.6;

@@ -4,16 +4,20 @@
 
 .hero {
   padding: 120px 0 $spacing-4xl;
-  background: $background-gradient;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
   min-height: 100vh;
   display: flex;
   align-items: center;
+  position: relative;
+  overflow: hidden;
 
   &__content {
     display: grid;
     grid-template-columns: 1fr;
     gap: $spacing-3xl;
     align-items: center;
+    position: relative;
+    z-index: 2;
 
     @include respond-to(lg) {
       grid-template-columns: 1fr 1fr;
@@ -35,6 +39,9 @@
     line-height: $line-height-tight;
     color: $text-primary;
     margin-bottom: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
 
     @include respond-to(md) {
       font-size: $font-size-5xl;
@@ -43,6 +50,26 @@
     @include respond-to(lg) {
       font-size: rem(64);
     }
+  }
+
+  &__title-line {
+    display: block;
+    position: relative;
+
+    &--highlighted {
+      position: relative;
+    }
+  }
+
+  &__underline {
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8'%3E%3Cpath d='M0,4 Q50,0 100,4 T200,4' stroke='%234CAF50' stroke-width='3' fill='none'/%3E%3C/svg%3E")
+      no-repeat center;
+    background-size: contain;
   }
 
   &__description {
@@ -76,95 +103,217 @@
     }
   }
 
-  &__image {
+  &__visual {
+    position: relative;
+    height: 500px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+
+    @include respond-to(lg) {
+      height: 600px;
+    }
   }
 
-  &__dashboard {
-    width: 100%;
-    max-width: 500px;
-    background: $background-primary;
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     border-radius: $border-radius-xl;
-    box-shadow: $shadow-xl;
     overflow: hidden;
-    @include hover-lift;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: $border-radius-xl;
   }
 }
 
-// Dashboard Mockup
-.dashboard {
-  &__header {
-    background: $background-secondary;
-    padding: $spacing-md;
-    border-bottom: 1px solid rgba($primary-color, 0.1);
+// Floating Elements
+.floating-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.floating-card {
+  position: absolute;
+  background: white;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-lg;
+  padding: $spacing-md;
+  min-width: 200px;
+  pointer-events: auto;
+  @include hover-lift;
+
+  &--top-left {
+    top: 10%;
+    left: 5%;
+    animation: float 6s ease-in-out infinite;
   }
 
-  &__dots {
-    display: flex;
-    gap: $spacing-sm;
-
-    span {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: $text-muted;
-
-      &:first-child {
-        background: #ff5f57;
-      }
-
-      &:nth-child(2) {
-        background: #ffbd2e;
-      }
-
-      &:last-child {
-        background: #28ca42;
-      }
-    }
+  &--bottom-left {
+    bottom: 20%;
+    left: 10%;
+    animation: float 8s ease-in-out infinite reverse;
   }
 
+  &--bottom-right {
+    bottom: 15%;
+    right: 15%;
+    background: #333;
+    color: white;
+    animation: float 7s ease-in-out infinite;
+  }
+}
+
+.floating-icon {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: $border-radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-md;
+  pointer-events: auto;
+  @include hover-lift;
+
+  &--top-right {
+    top: 15%;
+    right: 20%;
+    background: $primary-color;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  &--mid-left {
+    top: 50%;
+    left: 5%;
+    background: #9c27b0;
+    animation: float 6.5s ease-in-out infinite reverse;
+  }
+
+  &--bottom-right-below {
+    bottom: 5%;
+    right: 25%;
+    background: #ff9800;
+    animation: float 7.5s ease-in-out infinite;
+  }
+}
+
+// Card Content
+.card {
   &__content {
     display: flex;
-    min-height: 300px;
+    flex-direction: column;
+    gap: $spacing-sm;
   }
 
-  &__sidebar {
-    width: 80px;
-    background: $background-secondary;
-    border-right: 1px solid rgba($primary-color, 0.1);
+  &__label {
+    font-size: $font-size-sm;
+    color: $text-muted;
+    font-weight: $font-weight-medium;
   }
 
-  &__main {
-    flex: 1;
-    padding: $spacing-lg;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: $spacing-md;
+  &__input {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
   }
 
-  &__card {
-    background: $background-secondary;
+  &__button {
+    background: $primary-color;
+    color: white;
+    border: none;
+    padding: $spacing-xs $spacing-md;
     border-radius: $border-radius-md;
-    height: 80px;
-    position: relative;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    @include transition(all);
 
-    &::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 40px;
-      height: 40px;
-      background: rgba($primary-color, 0.1);
-      border-radius: $border-radius-sm;
+    &:hover {
+      background: $primary-dark;
     }
+  }
 
-    &:nth-child(3) {
-      grid-column: 1 / -1;
-      height: 120px;
-    }
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: inherit;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__amount {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+  }
+
+  &__number {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: inherit;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__expiry {
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__circles {
+    display: flex;
+    gap: $spacing-xs;
+  }
+}
+
+.circle {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+
+  &--large {
+    width: 20px;
+    height: 20px;
+  }
+
+  &--small {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// Animations
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
